@@ -1,0 +1,18 @@
+Copyright (c) 2026 Matan Fainzilber
+
+The lecture content of this repository (slide text and diagrams, src/data, docs/ and
+dist/lecture.html) is licensed under Creative Commons Attribution 4.0 International
+(CC BY 4.0): you may share and adapt it for any purpose, as long as you give credit,
+link to the license and say if you made changes.
+
+Suggested credit: "Anything Can Be a Token: an interactive lecture on the impact of
+the Transformer" by Matan Fainzilber, CC BY 4.0.
+
+License text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Not covered by this license: the figures, frames and photos reproduced from the cited
+papers (assets/media/ and their copies inside dist/lecture.html: DALL·E samples,
+RT-1/RT-2 robot frames, the AlphaFold 2 structure, Genie frames, and ImageNet photos
+and reconstructions from MAE Figure 2). They remain their authors' and rights holders'
+work and are shown here for teaching. Results quoted on the slides come from the cited
+papers and remain their authors' work.

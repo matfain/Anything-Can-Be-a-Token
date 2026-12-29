@@ -1,0 +1,7 @@
+/* Slide-specific styles. Prefix classes per slide (e.g. .s-vit-…) to avoid clashes between slides. */
+
+/* title slide */
+.t-title { margin: 0; font-size: var(--fs-title-slide); font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; }
+.t-sub { margin: 28px 0 0; font-size: var(--fs-subtitle); line-height: 1.25; color: var(--ink); }
+.t-seminar { margin: 84px 0 0; font-size: 26px; color: var(--graphite); }
+.t-presenter { margin: 10px 0 0; font-size: 30px; }

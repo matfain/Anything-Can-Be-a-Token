@@ -1,0 +1,440 @@
+{
+  "_note": "Section 2 (S11–S18). Sources: docs/lecture-content.md, Section 2. Synthetic (teaching): vit.probs, vit.clsAttn, gridPe similarity shapes, rope angles, rope2d content phases, mae visible patches. From the papers: vitData.table5 (ViT Table 5, ImageNet top-1 after fine-tuning), gridPe.table8 (ViT Table 8, ViT-B/16 ImageNet 5-shot linear), mae.in1k (MAE abstract), mae.coco (MAE Table 4, ViT-L box AP).",
+  "vit": {
+    "grid": 4,
+    "classes": [
+      "cat",
+      "dog",
+      "fox",
+      "owl"
+    ],
+    "probs": [
+      0.81,
+      0.1,
+      0.06,
+      0.03
+    ],
+    "clsAttn": [
+      0.04,
+      0.02,
+      0.03,
+      0.03,
+      0.02,
+      0.05,
+      0.14,
+      0.13,
+      0.05,
+      0.06,
+      0.15,
+      0.14,
+      0.05,
+      0.02,
+      0.03,
+      0.02,
+      0.02
+    ]
+  },
+  "vitData": {
+    "datasets": [
+      {
+        "label": "ImageNet",
+        "size": "1.3M images",
+        "n": 1300000.0
+      },
+      {
+        "label": "ImageNet-21k",
+        "size": "14M",
+        "n": 14000000.0
+      },
+      {
+        "label": "JFT-300M",
+        "size": "303M",
+        "n": 303000000.0
+      }
+    ],
+    "b16": [
+      77.91,
+      83.97,
+      84.15
+    ],
+    "l16": [
+      76.53,
+      85.15,
+      87.12
+    ],
+    "fig4": {
+      "_note": "ViT Figure 4 (linear 5-shot ImageNet top-1 vs JFT pretraining subset), the two models the text compares (ResNet152x2 vs ViT-L/16, §4.3); values read from the plot, approximate, drawn as a redrawn figure without printed numbers",
+      "sizes": [
+        {
+          "label": "9M",
+          "n": 9000000.0
+        },
+        {
+          "label": "30M",
+          "n": 30000000.0
+        },
+        {
+          "label": "90M",
+          "n": 90000000.0
+        },
+        {
+          "label": "300M",
+          "n": 300000000.0
+        }
+      ],
+      "cnn": {
+        "name": "ResNet152x2 (CNN)",
+        "v": [
+          52.8,
+          66.8,
+          68.9,
+          69.3
+        ]
+      },
+      "vit": {
+        "name": "ViT-L/16",
+        "v": [
+          42.0,
+          57.9,
+          70.0,
+          71.5
+        ]
+      }
+    }
+  },
+  "gridPe": {
+    "n": 8,
+    "preset": [
+      3,
+      2
+    ],
+    "table8": [
+      {
+        "label": "no positions",
+        "v": 0.61382
+      },
+      {
+        "label": "1D (raster order)",
+        "v": 0.64206
+      },
+      {
+        "label": "2D (rows, columns)",
+        "v": 0.64001
+      },
+      {
+        "label": "relative",
+        "v": 0.64032
+      }
+    ]
+  },
+  "rope": {
+    "_note": "synthetic: S16. 'pair' = the pair on the big dial (content angles of q and k in degrees, speed theta per position); 'many' = four pairs, fast to slow, for the last build. presets = (m, n) per build (build 1 rotates only the query). Content angles: q at 80°, k at 20°, so α = 60° (q ahead of k) and the angle between is α + (m − n)θ directly; the key's turn (20° → 50°) stays clear of where q started.",
+    "max": 9,
+    "pair": {
+      "theta": 30,
+      "q": 80,
+      "k": 20
+    },
+    "many": [
+      {
+        "theta": 40,
+        "q": 50,
+        "k": 20
+      },
+      {
+        "theta": 20,
+        "q": 100,
+        "k": 60
+      },
+      {
+        "theta": 8,
+        "q": 80,
+        "k": 120
+      },
+      {
+        "theta": 3,
+        "q": 30,
+        "k": 70
+      }
+    ],
+    "presets": [
+      [
+        0,
+        0
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        6,
+        4
+      ]
+    ]
+  },
+  "rope2d": {
+    "_note": "synthetic: content angles and speeds per pair; the dials show the first pair of each group, the heatmap uses all pairs",
+    "n": 8,
+    "theta": [
+      35,
+      12
+    ],
+    "amp": [
+      1,
+      0.7
+    ],
+    "phaseX": [
+      30,
+      70
+    ],
+    "phaseY": [
+      -20,
+      110
+    ],
+    "q": [
+      2,
+      1
+    ],
+    "k": [
+      4,
+      4
+    ],
+    "qMove": [
+      5,
+      4
+    ],
+    "results": {
+      "_note": "RoPE-ViT (Heo et al., 2024), ViT-B: learned added positions (APE) vs 2D axial RoPE, same training. COCO detection with DINO-ViTDet, box AP (Table 1); ADE20k segmentation with UperNet, single-scale mIoU (Table 3).",
+      "items": [
+        {
+          "task": "Object detection",
+          "data": "COCO · box AP",
+          "ape": 49.4,
+          "rope": 50.8
+        },
+        {
+          "task": "Segmentation",
+          "data": "ADE20k · mIoU",
+          "ape": 47.7,
+          "rope": 49.0
+        }
+      ]
+    },
+    "phaseZ": [
+      10,
+      60
+    ],
+    "vol": {
+      "n": 6,
+      "q": [
+        2,
+        2
+      ]
+    }
+  },
+  "mae": {
+    "grid": 4,
+    "visible": [
+      2,
+      5,
+      10,
+      13
+    ],
+    "triplets": [
+      "maeDog",
+      "maeButterfly",
+      "maeBus"
+    ],
+    "in1k": 87.8,
+    "coco": {
+      "mae": 53.3,
+      "supervised": 49.3
+    }
+  },
+  "conv": {
+    "_note": "synthetic: an 8x8 grayscale picture and three 3x3 filters (vertical edge, horizontal edge, sharpen)",
+    "img": [
+      [
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ],
+      [
+        0.1,
+        0.1,
+        0.1,
+        0.6,
+        0.6,
+        0.1,
+        0.1,
+        0.1
+      ],
+      [
+        0.1,
+        0.1,
+        0.9,
+        0.9,
+        0.9,
+        0.9,
+        0.1,
+        0.1
+      ],
+      [
+        0.1,
+        0.1,
+        0.9,
+        0.9,
+        0.9,
+        0.9,
+        0.1,
+        0.1
+      ],
+      [
+        0.1,
+        0.1,
+        0.9,
+        0.9,
+        0.9,
+        0.9,
+        0.1,
+        0.1
+      ],
+      [
+        0.1,
+        0.1,
+        0.9,
+        0.9,
+        0.9,
+        0.9,
+        0.1,
+        0.1
+      ],
+      [
+        0.1,
+        0.1,
+        0.9,
+        0.9,
+        0.9,
+        0.9,
+        0.1,
+        0.1
+      ],
+      [
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ]
+    ],
+    "filters": [
+      [
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          -1,
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          -1,
+          0
+        ],
+        [
+          -1,
+          5,
+          -1
+        ],
+        [
+          0,
+          -1,
+          0
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        4
+      ]
+    ]
+  },
+  "ropeAdd": {
+    "_note": "S15 problem 2 (synthetic, computed): d = 8, sinusoidal positions (2017 formula), W_Q and W_K drawn once from N(0, 1/d) with a fixed seed, fixed random content vectors for 'the' and 'cat'; score = (W_Q(x_cat + p_{m+1})) · (W_K(x_the + p_m)) / sqrt(d), with 'the' at m and 'cat' at m + 1.",
+    "words": [
+      "the",
+      "cat"
+    ],
+    "track": 10,
+    "shift": [
+      {
+        "at": 2,
+        "score": 0.9
+      },
+      {
+        "at": 7,
+        "score": 0.27
+      }
+    ]
+  }
+}

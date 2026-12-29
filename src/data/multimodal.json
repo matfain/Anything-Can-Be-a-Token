@@ -1,0 +1,137 @@
+{
+  "_note": "Section 4 (S25–S29). Photos: ImageNet validation images from MAE Figure 2 (originals, cropped to assets/media/photo-*.jpg). Similarities and probabilities are synthetic (docs/lecture-content.md, Synthetic examples). Quoted results come from the papers: CLIP §2.2, §2.5, §3.1.3; LLaVA §4–5; Whisper abstract, §2, Table 2.",
+  "clip": {
+    "_note": "S26: a batch during training (synthetic cosines, some wrong pairs still close). scale = CLIP's logit scale (learned, capped at 100, §2.5). Builds 4-5 turn the cosines into softmax probabilities over each row, then each column; the worked row and column and the total loss are computed from these values.",
+    "photos": [
+      "photoCheetah",
+      "photoBus",
+      "photoCoffee",
+      "photoButterfly"
+    ],
+    "captions": [
+      "a cheetah up close",
+      "an old orange bus",
+      "two cups of coffee",
+      "a butterfly on a leaf"
+    ],
+    "sim": [
+      [
+        0.31,
+        0.27,
+        0.26,
+        0.3
+      ],
+      [
+        0.26,
+        0.32,
+        0.29,
+        0.25
+      ],
+      [
+        0.25,
+        0.28,
+        0.3,
+        0.27
+      ],
+      [
+        0.29,
+        0.24,
+        0.27,
+        0.31
+      ]
+    ],
+    "pairs": "400M",
+    "batch": "32,768",
+    "scale": 100,
+    "rowEx": 0,
+    "colEx": 2
+  },
+  "zeroshot": {
+    "photo": "photoDog",
+    "pool": [
+      {
+        "label": "dog",
+        "cos": 0.3
+      },
+      {
+        "label": "wolf",
+        "cos": 0.29
+      },
+      {
+        "label": "cat",
+        "cos": 0.28
+      },
+      {
+        "label": "fox",
+        "cos": 0.28
+      },
+      {
+        "label": "bear",
+        "cos": 0.27
+      },
+      {
+        "label": "bird",
+        "cos": 0.27
+      },
+      {
+        "label": "bus",
+        "cos": 0.26
+      },
+      {
+        "label": "car",
+        "cos": 0.25
+      }
+    ],
+    "base": [
+      "dog",
+      "cat",
+      "bird",
+      "bus"
+    ],
+    "added": "wolf",
+    "scale": 100,
+    "imagenet": "76.2%"
+  },
+  "llava": {
+    "photo": "photoBus",
+    "question": [
+      "what",
+      "is",
+      "this",
+      "?"
+    ],
+    "answer": [
+      "an",
+      "orange",
+      "bus"
+    ],
+    "stage1": "595K",
+    "stage2": "158K"
+  },
+  "whisper": {
+    "hours": "680,000",
+    "prompt": [
+      "<|en|>",
+      "<|transcribe|>"
+    ],
+    "text": [
+      "the",
+      "dog"
+    ],
+    "next": "barks",
+    "wer": {
+      "groups": [
+        {
+          "label": "LibriSpeech",
+          "base": 2.7,
+          "whisper": 2.7
+        },
+        {
+          "label": "13 other datasets",
+          "base": 29.3,
+          "whisper": 12.8
+        }
+      ]
+    }
+  }
+}

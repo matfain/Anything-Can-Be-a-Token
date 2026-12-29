@@ -1,0 +1,43 @@
+{
+  "_note": "Footer parts and the presenter line. 'color' is the part's section colour (a role token from tokens.css: ink, text, image, spread, joint, gen). totalSlides = number of numbered slides (the References backup is unnumbered).",
+  "totalSlides": 38,
+  "parts": [
+    {
+      "n": 1,
+      "label": "Refresher",
+      "color": "ink"
+    },
+    {
+      "n": 2,
+      "label": "Language",
+      "color": "text"
+    },
+    {
+      "n": 3,
+      "label": "Vision",
+      "color": "image"
+    },
+    {
+      "n": 4,
+      "label": "Spread",
+      "color": "spread"
+    },
+    {
+      "n": 5,
+      "label": "Multimodal",
+      "color": "joint"
+    },
+    {
+      "n": 6,
+      "label": "Frontiers",
+      "color": "gen"
+    },
+    {
+      "n": 7,
+      "label": "Summary",
+      "color": "ink"
+    }
+  ],
+  "presenter": "Matan Fainzilber",
+  "email": "fainzilber@mail.tau.ac.il"
+}

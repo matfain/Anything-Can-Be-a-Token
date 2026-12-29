@@ -1,0 +1,45 @@
+{
+  "name": "anything-can-be-a-token",
+  "version": "1.0.0",
+  "description": "Anything Can Be a Token: an interactive lecture on the impact of \"Attention Is All You Need\", how the Transformer spread from language to vision, audio, time series, tables, multimodal models, robots and proteins (one self-contained offline HTML file)",
+  "author": "Matan Fainzilber <fainzilber@mail.tau.ac.il>",
+  "license": "MIT",
+  "private": true,
+  "homepage": "https://matfain.github.io/Anything-Can-Be-a-Token/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/matfain/Anything-Can-Be-a-Token.git"
+  },
+  "type": "commonjs",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build/build.js",
+    "review": "node build/build.js && node test/review.mjs",
+    "gifs": "node build/build.js && node scripts/make-gifs.mjs",
+    "sync-fonts": "node build/sync-fonts.js",
+    "postinstall": "playwright install chromium"
+  },
+  "keywords": [
+    "transformer",
+    "attention",
+    "lecture",
+    "slides",
+    "presentation",
+    "deck",
+    "vit",
+    "rope",
+    "clip",
+    "katex",
+    "svg"
+  ],
+  "devDependencies": {
+    "@fontsource/atkinson-hyperlegible": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "gifenc": "^1.0.3",
+    "katex": "^0.19.0",
+    "playwright": "^1.64.1",
+    "pngjs": "^7.0.0"
+  }
+}

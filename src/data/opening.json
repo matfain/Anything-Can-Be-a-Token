@@ -1,0 +1,309 @@
+{
+  "_note": "Section 0 (S1–S5). All values are synthetic shading for teaching (no numbers are shown on the slides).",
+  "title": {
+    "rows": [
+      {
+        "kind": "text",
+        "role": "text",
+        "tokens": [
+          "the",
+          "cat",
+          "sat"
+        ]
+      },
+      {
+        "kind": "image",
+        "role": "image",
+        "patches": [
+          0.35,
+          0.75,
+          0.5,
+          0.9
+        ]
+      },
+      {
+        "kind": "wave",
+        "role": "spread",
+        "patches": [
+          0.55,
+          0.3,
+          0.8
+        ]
+      },
+      {
+        "kind": "series",
+        "role": "spread",
+        "bins": [
+          0.4,
+          0.75,
+          0.55,
+          0.9
+        ]
+      },
+      {
+        "kind": "table",
+        "role": "spread",
+        "cells": [
+          0.3,
+          0.6,
+          0.45
+        ]
+      }
+    ],
+    "motif": {
+      "_note": "S1 background: two faint rows of mixed tokens joined by drifting attention lines (talk 1's title motif).",
+      "top": [
+        [
+          "text",
+          "the"
+        ],
+        [
+          "image",
+          0.6
+        ],
+        [
+          "wave",
+          0.4
+        ],
+        [
+          "text",
+          "cat"
+        ],
+        [
+          "series",
+          0.7
+        ],
+        [
+          "table",
+          0.5
+        ],
+        [
+          "gen",
+          "132"
+        ],
+        [
+          "image",
+          0.3
+        ]
+      ],
+      "bottom": [
+        [
+          "series",
+          0.3
+        ],
+        [
+          "text",
+          "sat"
+        ],
+        [
+          "image",
+          0.8
+        ],
+        [
+          "table",
+          0.4
+        ],
+        [
+          "gen",
+          "114"
+        ],
+        [
+          "wave",
+          0.7
+        ],
+        [
+          "text",
+          "on"
+        ],
+        [
+          "image",
+          0.5
+        ]
+      ]
+    },
+    "heads": [
+      {
+        "role": "text",
+        "label": "next token"
+      },
+      {
+        "role": "image",
+        "label": "class label"
+      },
+      {
+        "role": "spread",
+        "label": "forecast"
+      }
+    ]
+  },
+  "set": {
+    "_note": "S3: output shading per word. 'noPos' is identical across word orders (talk 1's values); 'withPos' differs once positions are added.",
+    "noPos": {
+      "dog": [
+        0.9,
+        0.2,
+        0.6,
+        0.3
+      ],
+      "bites": [
+        0.3,
+        0.8,
+        0.2,
+        0.6
+      ],
+      "man": [
+        0.5,
+        0.4,
+        0.9,
+        0.1
+      ]
+    },
+    "withPos": [
+      {
+        "dog": [
+          0.95,
+          0.15,
+          0.55,
+          0.45
+        ],
+        "bites": [
+          0.35,
+          0.75,
+          0.3,
+          0.55
+        ],
+        "man": [
+          0.45,
+          0.5,
+          0.85,
+          0.2
+        ]
+      },
+      {
+        "man": [
+          0.6,
+          0.3,
+          0.95,
+          0.05
+        ],
+        "bites": [
+          0.25,
+          0.85,
+          0.15,
+          0.65
+        ],
+        "dog": [
+          0.7,
+          0.4,
+          0.75,
+          0.15
+        ]
+      }
+    ],
+    "pe": [
+      [
+        0.9,
+        0.2,
+        0.7,
+        0.4
+      ],
+      [
+        0.3,
+        0.8,
+        0.45,
+        0.6
+      ],
+      [
+        0.1,
+        0.55,
+        0.2,
+        0.85
+      ]
+    ]
+  },
+  "template": {
+    "words": [
+      "the",
+      "cat",
+      "sat"
+    ],
+    "pe": [
+      [
+        0.85,
+        0.9,
+        0.6,
+        0.25
+      ],
+      [
+        0.95,
+        0.25,
+        0.1,
+        0.8
+      ],
+      [
+        0.6,
+        0.15,
+        0.95,
+        0.05
+      ]
+    ],
+    "probs": [
+      0.62,
+      0.2,
+      0.12,
+      0.06
+    ],
+    "answers": {
+      "tok": "subword tokens",
+      "pos": "sinusoidal, 1D",
+      "obj": "next token, given the source"
+    },
+    "vocab": [
+      "on",
+      "in",
+      "at",
+      "the"
+    ],
+    "_note_probs": "S4: synthetic next-token distribution over four candidate tokens (display rounds to sum 1.00)",
+    "emb": [
+      [
+        0.2,
+        0.75,
+        0.45,
+        0.9
+      ],
+      [
+        0.85,
+        0.3,
+        0.6,
+        0.15
+      ],
+      [
+        0.5,
+        0.95,
+        0.1,
+        0.65
+      ]
+    ],
+    "_note_emb": "S4: synthetic embedding vectors (shades) for the cat sat, drawn in blue next to the position vectors"
+  },
+  "attention": {
+    "_note": "S2 (synthetic): the query of 'sat' scored against every key; alpha = softmax(scores), rounded to sum 1.00.",
+    "words": [
+      "the",
+      "cat",
+      "sat"
+    ],
+    "focus": 2,
+    "scores": [
+      0.4,
+      1.8,
+      0.9
+    ],
+    "alpha": [
+      0.15,
+      0.6,
+      0.25
+    ]
+  }
+}

@@ -1,0 +1,254 @@
+{
+  "_note": "Citation tree (docs/lecture-content.md, Citation tree; docs/design.md, Recurring visuals). Each edge [parent, child] is a citation checked in the child paper's reference list. year = first public release (arXiv; Nature for AlphaFold 2 and TabPFN v2). col = sub-column inside the section's band.",
+  "rows": [
+    2017,
+    2018,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "bands": [
+    {
+      "sec": "text",
+      "label": "Language",
+      "cols": 2
+    },
+    {
+      "sec": "image",
+      "label": "Vision",
+      "cols": 2
+    },
+    {
+      "sec": "spread",
+      "label": "Spread",
+      "cols": 1
+    },
+    {
+      "sec": "joint",
+      "label": "Multimodal",
+      "cols": 2
+    },
+    {
+      "sec": "gen",
+      "label": "Frontiers",
+      "cols": 2
+    }
+  ],
+  "root": {
+    "id": "T",
+    "name": "Transformer",
+    "author": "Vaswani et al.",
+    "year": 2017
+  },
+  "nodes": [
+    {
+      "id": "G1",
+      "name": "GPT-1",
+      "author": "Radford et al.",
+      "year": 2018,
+      "sec": "text",
+      "col": 0
+    },
+    {
+      "id": "B",
+      "name": "BERT",
+      "author": "Devlin et al.",
+      "year": 2018,
+      "sec": "text",
+      "col": 1
+    },
+    {
+      "id": "G3",
+      "name": "GPT-3",
+      "author": "Brown et al.",
+      "year": 2020,
+      "sec": "text",
+      "col": 0
+    },
+    {
+      "id": "V",
+      "name": "ViT",
+      "author": "Dosovitskiy et al.",
+      "year": 2020,
+      "sec": "image",
+      "col": 0
+    },
+    {
+      "id": "MAE",
+      "name": "MAE",
+      "author": "He et al.",
+      "year": 2021,
+      "sec": "image",
+      "col": 0
+    },
+    {
+      "id": "RF",
+      "name": "RoPE",
+      "author": "Su et al.",
+      "year": 2021,
+      "sec": "image",
+      "col": 1
+    },
+    {
+      "id": "RV",
+      "name": "RoPE-ViT",
+      "author": "Heo et al.",
+      "year": 2024,
+      "sec": "image",
+      "col": 1
+    },
+    {
+      "id": "AST",
+      "name": "AST",
+      "author": "Gong et al.",
+      "year": 2021,
+      "sec": "spread",
+      "col": 0
+    },
+    {
+      "id": "CH",
+      "name": "Chronos",
+      "author": "Ansari et al.",
+      "year": 2024,
+      "sec": "spread",
+      "col": 0
+    },
+    {
+      "id": "TP",
+      "name": "TabPFN",
+      "author": "Hollmann et al.",
+      "year": 2025,
+      "sec": "spread",
+      "col": 0
+    },
+    {
+      "id": "CLIP",
+      "name": "CLIP",
+      "author": "Radford et al.",
+      "year": 2021,
+      "sec": "joint",
+      "col": 1
+    },
+    {
+      "id": "LL",
+      "name": "LLaVA",
+      "author": "Liu et al.",
+      "year": 2023,
+      "sec": "joint",
+      "col": 1
+    },
+    {
+      "id": "WH",
+      "name": "Whisper",
+      "author": "Radford et al.",
+      "year": 2022,
+      "sec": "joint",
+      "col": 0
+    },
+    {
+      "id": "D",
+      "name": "DALL·E",
+      "author": "Ramesh et al.",
+      "year": 2021,
+      "sec": "gen",
+      "col": 0
+    },
+    {
+      "id": "AF",
+      "name": "AlphaFold 2",
+      "author": "Jumper et al.",
+      "year": 2021,
+      "sec": "gen",
+      "col": 1
+    },
+    {
+      "id": "RT",
+      "name": "RT-2",
+      "author": "Brohan et al.",
+      "year": 2023,
+      "sec": "gen",
+      "col": 0
+    }
+  ],
+  "edges": [
+    [
+      "T",
+      "G1"
+    ],
+    [
+      "T",
+      "B"
+    ],
+    [
+      "G1",
+      "G3"
+    ],
+    [
+      "B",
+      "V"
+    ],
+    [
+      "T",
+      "RF"
+    ],
+    [
+      "V",
+      "MAE"
+    ],
+    [
+      "B",
+      "MAE"
+    ],
+    [
+      "RF",
+      "RV"
+    ],
+    [
+      "V",
+      "AST"
+    ],
+    [
+      "G3",
+      "CH"
+    ],
+    [
+      "G3",
+      "TP"
+    ],
+    [
+      "V",
+      "CLIP"
+    ],
+    [
+      "CLIP",
+      "LL"
+    ],
+    [
+      "T",
+      "D"
+    ],
+    [
+      "CLIP",
+      "D"
+    ],
+    [
+      "T",
+      "AF"
+    ],
+    [
+      "CLIP",
+      "RT"
+    ],
+    [
+      "T",
+      "WH"
+    ],
+    [
+      "CLIP",
+      "WH"
+    ]
+  ]
+}

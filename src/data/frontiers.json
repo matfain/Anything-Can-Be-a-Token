@@ -1,0 +1,275 @@
+{
+  "_note": "Section 5 (S30–S35). Images are figure crops from the papers (assets/media/): DALL·E Fig. 2 samples, the S26 cheetah photo (MAE Fig. 2), RT-1 Fig. 1 robot-camera frames, RT-2 Fig. 2 photo, AlphaFold 2 Fig. 1b (T1049), Genie Fig. 1. Code numbers, code probabilities, CLIP scores, action numbers and the toy protein are synthetic. Quoted results: DALL·E §2 (two stages, 250M pairs, loss weights 1/8 · 7/8), §2.6 (rerank N = 512), Fig. 7 (human eval); RT-2 §3 (VLA, 256 bins, output constraint, 1–3 Hz), §4 (data), Tables 4–5; RT-1 §4–5 and Appendix (130k teleoperated demonstrations with VR remotes, 700+ tasks, 13 robots, 17 months); AlphaFold 2 main text and Methods; Nobel Prize: nobelprize.org (Chemistry 2024); Genie abstract and §1.",
+  "dalle": {
+    "task": [
+      "a",
+      "tapir",
+      "made",
+      "of",
+      "accordion"
+    ],
+    "trainCaption": [
+      "a",
+      "cheetah",
+      "up",
+      "close"
+    ],
+    "trainPhoto": "photoCheetah",
+    "codes": [
+      [
+        4807,
+        1129,
+        77,
+        6302
+      ],
+      [
+        512,
+        3990,
+        7471,
+        208
+      ],
+      [
+        2615,
+        95,
+        5168,
+        1733
+      ],
+      [
+        7020,
+        3341,
+        860,
+        4455
+      ]
+    ],
+    "nextDist": [
+      [
+        "4807",
+        0.41
+      ],
+      [
+        "2077",
+        0.18
+      ],
+      [
+        "95",
+        0.09
+      ],
+      [
+        "…",
+        0.32
+      ]
+    ],
+    "textMax": 256,
+    "imageTokens": "1,024",
+    "vocab": "8,192",
+    "params": "12B",
+    "pairs": "250M",
+    "rerankN": 512,
+    "loss": {
+      "image": "7/8",
+      "text": "1/8"
+    },
+    "samples": [
+      "dalleTapir1",
+      "dalleTapir2",
+      "dalleTapir3",
+      "dalleTapir4"
+    ],
+    "clip": [
+      0.27,
+      0.31,
+      0.24,
+      0.29
+    ],
+    "gallery": [
+      {
+        "img": "dalleHedgehog",
+        "caption": "an illustration of a baby hedgehog in a christmas sweater walking a dog"
+      },
+      {
+        "img": "dalleBackprop",
+        "caption": "a neon sign that reads “backprop”"
+      },
+      {
+        "img": "dalleCat",
+        "caption": "the exact same cat on the top as a sketch on the bottom"
+      }
+    ],
+    "human": {
+      "realistic": 90.0,
+      "match": 93.3,
+      "baseline": "DF-GAN",
+      "captions": "1,000",
+      "voters": 5
+    },
+    "nextDist2": [
+      [
+        "1129",
+        0.33
+      ],
+      [
+        "4455",
+        0.2
+      ],
+      [
+        "512",
+        0.11
+      ],
+      [
+        "…",
+        0.36
+      ]
+    ]
+  },
+  "rt2": {
+    "task": "pick apple from top drawer and place on counter",
+    "views": [
+      "rt1View1",
+      "rt1View2",
+      "rt1View3",
+      "rt1View4"
+    ],
+    "action": [
+      {
+        "v": "0",
+        "l": "done?"
+      },
+      {
+        "v": "141",
+        "l": "Δx"
+      },
+      {
+        "v": "102",
+        "l": "Δy"
+      },
+      {
+        "v": "128",
+        "l": "Δz"
+      },
+      {
+        "v": "153",
+        "l": "Δroll"
+      },
+      {
+        "v": "178",
+        "l": "Δpitch"
+      },
+      {
+        "v": "113",
+        "l": "Δyaw"
+      },
+      {
+        "v": "37",
+        "l": "grip"
+      }
+    ],
+    "episodeActions": [
+      [
+        "0",
+        "131",
+        "96",
+        "…"
+      ],
+      [
+        "0",
+        "128",
+        "74",
+        "…"
+      ],
+      [
+        "0",
+        "140",
+        "180",
+        "…"
+      ],
+      [
+        "1",
+        "128",
+        "128",
+        "…"
+      ]
+    ],
+    "groups": [
+      {
+        "from": 0,
+        "to": 0,
+        "label": "done?"
+      },
+      {
+        "from": 1,
+        "to": 3,
+        "label": "move the hand"
+      },
+      {
+        "from": 4,
+        "to": 6,
+        "label": "turn the hand"
+      },
+      {
+        "from": 7,
+        "to": 7,
+        "label": "how open"
+      }
+    ],
+    "bins": 256,
+    "data": {
+      "demos": "130k",
+      "tasks": "700+",
+      "robots": 13,
+      "months": 17
+    },
+    "rate": "1–3",
+    "web": {
+      "photo": "rt2Fruit",
+      "q": "what fruit is in the bowl?",
+      "a": "apples"
+    },
+    "results": [
+      {
+        "label": "seen tasks",
+        "rt1": 92,
+        "rt2": 91
+      },
+      {
+        "label": "unseen objects, scenes",
+        "rt1": 32,
+        "rt2": 62
+      },
+      {
+        "label": "new kinds of instruction",
+        "rt1": 17,
+        "rt2": 60
+      }
+    ]
+  },
+  "alphafold": {
+    "seq": [
+      "M",
+      "K",
+      "V",
+      "L",
+      "A",
+      "T",
+      "G",
+      "R",
+      "E",
+      "L",
+      "Y",
+      "D"
+    ],
+    "blocks": 48,
+    "casp": {
+      "af": "0.96 Å",
+      "next": "2.8 Å",
+      "carbon": "1.4 Å"
+    },
+    "nobel": "2024 Nobel Prize in Chemistry<br>Hassabis and Jumper",
+    "image": "afT1049"
+  },
+  "outlook": {
+    "genie": {
+      "params": "11B",
+      "hours": "30,000"
+    }
+  }
+}

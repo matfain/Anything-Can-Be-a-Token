@@ -1,0 +1,311 @@
+{
+  "_note": "Section 6 (S36–S38 + References). template: S36 rows, one per paper slide, values copied from that slide's C.tplStrip call (Transformer row = S20's reference row); sec = the tree section (row colour), kind = data glyph. tiles: S38 Questions tiles chosen by the presenter, each jumps to its slide's final build. references: every paper used in the deck (titles checked in the papers; venue + year).",
+  "template": [
+    {
+      "sec": "text",
+      "rows": [
+        {
+          "name": "Transformer",
+          "kind": "text",
+          "tok": "subword",
+          "pos": "sinusoidal 1D",
+          "obj": "next token"
+        }
+      ]
+    },
+    {
+      "sec": "text",
+      "rows": [
+        {
+          "name": "BERT",
+          "kind": "text",
+          "tok": "subword",
+          "pos": "learned 1D",
+          "obj": "masked tokens"
+        },
+        {
+          "name": "GPT-3",
+          "kind": "text",
+          "tok": "subword",
+          "pos": "learned 1D",
+          "obj": "next token"
+        }
+      ]
+    },
+    {
+      "sec": "image",
+      "rows": [
+        {
+          "name": "ViT",
+          "kind": "image",
+          "tok": "16×16 patches",
+          "pos": "learned 1D",
+          "obj": "class label"
+        },
+        {
+          "name": "MAE",
+          "kind": "image",
+          "tok": "patches",
+          "pos": "2D sine-cosine",
+          "obj": "masked patches"
+        }
+      ]
+    },
+    {
+      "sec": "spread",
+      "rows": [
+        {
+          "name": "AST",
+          "kind": "wave",
+          "tok": "spectrogram patches",
+          "pos": "learned 2D grid",
+          "obj": "class label"
+        },
+        {
+          "name": "Chronos",
+          "kind": "series",
+          "tok": "binned values",
+          "pos": "order in time",
+          "obj": "next token"
+        },
+        {
+          "name": "TabPFN",
+          "kind": "table",
+          "tok": "one token per cell",
+          "pos": "none: rows are a set",
+          "obj": "test labels in context"
+        }
+      ]
+    },
+    {
+      "sec": "joint",
+      "rows": [
+        {
+          "name": "CLIP",
+          "kind": "pair",
+          "tok": "patches + subwords",
+          "pos": "per encoder",
+          "obj": "match image ↔ caption"
+        },
+        {
+          "name": "LLaVA",
+          "kind": "pair",
+          "tok": "image + text tokens",
+          "pos": "one 1D sequence",
+          "obj": "next token (answer)"
+        },
+        {
+          "name": "Whisper",
+          "kind": "speech",
+          "tok": "frames + subwords",
+          "pos": "sinusoidal",
+          "obj": "next token (text)"
+        }
+      ]
+    },
+    {
+      "sec": "gen",
+      "rows": [
+        {
+          "name": "DALL·E",
+          "kind": "pair",
+          "tok": "subwords + image codes",
+          "pos": "text 1D, image row + col",
+          "obj": "next token"
+        },
+        {
+          "name": "RT-2",
+          "kind": "robot",
+          "tok": "image + words + actions",
+          "pos": "as in the VLM",
+          "obj": "next token (action)"
+        },
+        {
+          "name": "AlphaFold 2",
+          "kind": "protein",
+          "tok": "one token per residue",
+          "pos": "along the chain",
+          "obj": "3D structure"
+        }
+      ]
+    }
+  ],
+  "tiles": [
+    {
+      "target": "s-template",
+      "mini": "recipe",
+      "label": "The General Recipe"
+    },
+    {
+      "target": "s-bert",
+      "mini": "mask",
+      "label": "BERT: Fill in the Blanks"
+    },
+    {
+      "target": "s-vit",
+      "mini": "patches",
+      "label": "ViT: Patches as Tokens"
+    },
+    {
+      "target": "s-rope",
+      "mini": "dial",
+      "label": "RoPE: Rotate Instead of Add"
+    },
+    {
+      "target": "s-chronos",
+      "mini": "bins",
+      "label": "Chronos: Values as Tokens",
+      "build": 5
+    },
+    {
+      "target": "s-clip",
+      "mini": "matrix",
+      "label": "CLIP: Two Encoders"
+    },
+    {
+      "target": "s-dalle",
+      "mini": "codes",
+      "label": "DALL·E: Training"
+    },
+    {
+      "target": "s-rt2",
+      "mini": "actions",
+      "label": "RT-2: A VLA",
+      "build": 4
+    }
+  ],
+  "references": [
+    "Vaswani et al. Attention Is All You Need. NeurIPS 2017.",
+    "Radford et al. Improving Language Understanding by Generative Pre-Training. OpenAI 2018.",
+    "Devlin et al. BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding. NAACL 2019.",
+    "Brown et al. Language Models are Few-Shot Learners. NeurIPS 2020.",
+    "Dosovitskiy et al. An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale. ICLR 2021.",
+    "Su et al. RoFormer: Enhanced Transformer with Rotary Position Embedding. Neurocomputing 2024 (arXiv 2021).",
+    "He et al. Masked Autoencoders Are Scalable Vision Learners. CVPR 2022.",
+    "Heo et al. Rotary Position Embedding for Vision Transformer. ECCV 2024.",
+    "Gong et al. AST: Audio Spectrogram Transformer. Interspeech 2021.",
+    "Ansari et al. Chronos: Learning the Language of Time Series. TMLR 2024.",
+    "Hollmann et al. Accurate Predictions on Small Data with a Tabular Foundation Model. Nature 2025.",
+    "Radford et al. Learning Transferable Visual Models From Natural Language Supervision (CLIP). ICML 2021.",
+    "Liu et al. Visual Instruction Tuning (LLaVA). NeurIPS 2023.",
+    "Radford et al. Robust Speech Recognition via Large-Scale Weak Supervision (Whisper). ICML 2023.",
+    "Ramesh et al. Zero-Shot Text-to-Image Generation (DALL·E). ICML 2021.",
+    "Brohan et al. RT-1: Robotics Transformer for Real-World Control at Scale. RSS 2023.",
+    "Brohan et al. RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control. CoRL 2023.",
+    "Jumper et al. Highly Accurate Protein Structure Prediction with AlphaFold. Nature 2021.",
+    "Bruce et al. Genie: Generative Interactive Environments. ICML 2024.",
+    "The Nobel Prize in Chemistry 2024. nobelprize.org."
+  ],
+  "citations": {
+    "_note": "OpenAlex, 'Attention Is All You Need' (fetched 2026-11-20): cited_by_count and counts_by_year. 2026 is a partial year and is not drawn (the tree ends at 2025). Schematic: one dot per 100 citing works, placed at random inside its year's row.",
+    "source": "OpenAlex, Nov 2026",
+    "total": 151778,
+    "perDot": 100,
+    "byYear": {
+      "2017": 73,
+      "2018": 1025,
+      "2019": 4225,
+      "2020": 8545,
+      "2021": 14414,
+      "2022": 16663,
+      "2023": 25782,
+      "2024": 30979,
+      "2025": 32012
+    }
+  },
+  "ghosts": {
+    "_note": "S37 build 2: well-known Transformer papers and systems the talk skipped, at their year of first release, in the section band they fit. Schematic, positions chosen to avoid the curated nodes and edges.",
+    "nodes": [
+      {
+        "name": "GPT-4",
+        "year": 2023,
+        "sec": "text",
+        "x": 262
+      },
+      {
+        "name": "Llama",
+        "year": 2023,
+        "sec": "text",
+        "x": 470
+      },
+      {
+        "name": "DeepSeek-R1",
+        "year": 2025,
+        "sec": "text",
+        "x": 330
+      },
+      {
+        "name": "ViTDet",
+        "year": 2022,
+        "sec": "image",
+        "x": 690
+      },
+      {
+        "name": "SAM",
+        "year": 2023,
+        "sec": "image",
+        "x": 615
+      },
+      {
+        "name": "wav2vec 2.0",
+        "year": 2020,
+        "sec": "spread",
+        "x": 994
+      },
+      {
+        "name": "GPT-4o",
+        "year": 2024,
+        "sec": "joint",
+        "x": 1200
+      },
+      {
+        "name": "Gemini 2.5",
+        "year": 2025,
+        "sec": "joint",
+        "x": 1300
+      },
+      {
+        "name": "DiT",
+        "year": 2022,
+        "sec": "gen",
+        "x": 1610
+      },
+      {
+        "name": "Gato",
+        "year": 2022,
+        "sec": "gen",
+        "x": 1735
+      },
+      {
+        "name": "Sora",
+        "year": 2024,
+        "sec": "gen",
+        "x": 1508
+      },
+      {
+        "name": "π0",
+        "year": 2024,
+        "sec": "gen",
+        "x": 1606
+      },
+      {
+        "name": "AlphaFold 3",
+        "year": 2024,
+        "sec": "gen",
+        "x": 1718
+      },
+      {
+        "name": "Veo 3",
+        "year": 2025,
+        "sec": "gen",
+        "x": 1560
+      },
+      {
+        "name": "Genie 3",
+        "year": 2025,
+        "sec": "gen",
+        "x": 1720
+      }
+    ]
+  }
+}

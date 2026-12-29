@@ -1,0 +1,10 @@
+node_modules/
+review/
+.DS_Store
+_preview-*
+test/_*
+src/slides/_backup/
+# kept locally, not published
+src/slides/_archive/
+papers/
+lecture-skeleton.md

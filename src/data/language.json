@@ -1,0 +1,190 @@
+{
+  "_note": "Section 1 (S7–S10). Sources: docs/lecture-content.md, Section 1. bert.probs and the fine-tuning examples are synthetic (teaching examples; the tasks are SST-2, SQuAD v1.1 and CoNLL-2003 from the paper); gpt3 and icl numbers are from Brown et al. 2020 (Table 2.1, Table H.1) and Vaswani et al. 2017 (Table 3, §5.1).",
+  "halves": {
+    "tokens": [
+      "the",
+      "cat",
+      "sat",
+      "on"
+    ]
+  },
+  "bert": {
+    "sentence": [
+      "the",
+      "cat",
+      "sat",
+      "on",
+      "the",
+      "mat"
+    ],
+    "maskIndex": 2,
+    "vocab": [
+      "sat",
+      "sits",
+      "lay",
+      "slept"
+    ],
+    "probs": [
+      0.64,
+      0.17,
+      0.12,
+      0.07
+    ],
+    "heads": [
+      {
+        "kind": "sentiment",
+        "title": "Sentiment",
+        "text": "“a great film”",
+        "label": "positive"
+      },
+      {
+        "kind": "qa",
+        "title": "Question answering",
+        "question": "who wrote Hamlet?",
+        "before": "… by ",
+        "answer": "Shakespeare",
+        "after": " …"
+      },
+      {
+        "kind": "ner",
+        "title": "Named entities",
+        "words": [
+          [
+            "Obama",
+            "person"
+          ],
+          [
+            "visited",
+            ""
+          ],
+          [
+            "Paris",
+            "place"
+          ]
+        ]
+      }
+    ]
+  },
+  "gpt3": {
+    "table": [
+      {
+        "label": "layers",
+        "base": "6 encoder + 6 decoder",
+        "gpt3": "96 decoder"
+      },
+      {
+        "label": "dmodel",
+        "base": "512",
+        "gpt3": "12,288"
+      },
+      {
+        "label": "heads",
+        "base": "8 × 64",
+        "gpt3": "96 × 128"
+      },
+      {
+        "label": "dff",
+        "base": "2,048",
+        "gpt3": "49,152"
+      },
+      {
+        "label": "parameters",
+        "base": "65M",
+        "gpt3": "175B"
+      },
+      {
+        "label": "training data",
+        "base": "4.5M sentence pairs",
+        "gpt3": "300B tokens"
+      }
+    ],
+    "baseParams": 65000000.0,
+    "sizes": [
+      {
+        "label": "125M",
+        "n": 125000000.0
+      },
+      {
+        "label": "350M",
+        "n": 350000000.0
+      },
+      {
+        "label": "760M",
+        "n": 760000000.0
+      },
+      {
+        "label": "1.3B",
+        "n": 1300000000.0
+      },
+      {
+        "label": "2.7B",
+        "n": 2700000000.0
+      },
+      {
+        "label": "6.7B",
+        "n": 6700000000.0
+      },
+      {
+        "label": "13B",
+        "n": 13000000000.0
+      },
+      {
+        "label": "175B",
+        "n": 175000000000.0
+      }
+    ]
+  },
+  "icl": {
+    "task": "Translate English to French:",
+    "examples": [
+      "sea otter => loutre de mer",
+      "peppermint => menthe poivrée",
+      "plush giraffe => girafe peluche"
+    ],
+    "prompt": "cheese =>",
+    "triviaqa": {
+      "sizes": [
+        "125M",
+        "350M",
+        "760M",
+        "1.3B",
+        "2.7B",
+        "6.7B",
+        "13B",
+        "175B"
+      ],
+      "zero": [
+        4.15,
+        7.61,
+        14.0,
+        19.7,
+        31.3,
+        38.7,
+        41.8,
+        64.3
+      ],
+      "one": [
+        4.19,
+        12.9,
+        20.5,
+        26.5,
+        35.9,
+        44.4,
+        51.3,
+        68.0
+      ],
+      "few": [
+        6.96,
+        16.3,
+        26.5,
+        32.1,
+        42.3,
+        51.6,
+        57.5,
+        71.2
+      ],
+      "sota": 68.0
+    },
+    "output": "fromage"
+  }
+}
